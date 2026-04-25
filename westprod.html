@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Westprod – Générateur de Contrat</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dark: #9A7A30;
+    --bg: #0D0B09;
+    --bg3: #1F1B16;
+    --text: #F0E8D8;
+    --text-muted: #8A7A60;
+    --border: rgba(201,168,76,0.25);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    padding: 40px 20px 80px;
+    background-image:
+      radial-gradient(ellipse at 20% 20%, rgba(201,168,76,0.04) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 80%, rgba(201,168,76,0.03) 0%, transparent 60%);
+  }
+  .container { max-width: 720px; margin: 0 auto; }
+  header { text-align:center; margin-bottom:50px; padding-bottom:40px; border-bottom:1px solid var(--border); }
+  .brand { font-family:'Cormorant Garamond',serif; font-size:52px; font-weight:300; letter-spacing:8px; color:var(--gold); text-transform:uppercase; line-height:1; margin-bottom:6px; }
+  .brand-sub { font-size:11px; letter-spacing:4px; color:var(--text-muted); text-transform:uppercase; font-weight:400; }
+  .page-title { font-family:'Cormorant Garamond',serif; font-size:22px; font-style:italic; color:var(--text-muted); margin-top:30px; font-weight:300; }
+  .section { margin-bottom:40px; }
+  .section-title { font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--gold); font-weight:500; margin-bottom:20px; padding-bottom:10px; border-bottom:1px solid var(--border); }
+  .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .field { display:flex; flex-direction:column; gap:8px; }
+  .field.full { grid-column:1/-1; }
+  label { font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--text-muted); font-weight:500; }
+  input { background:var(--bg3); border:1px solid var(--border); color:var(--text); padding:13px 16px; font-family:'Montserrat',sans-serif; font-size:13px; font-weight:300; border-radius:2px; outline:none; transition:border-color 0.2s; width:100%; }
+  input:focus { border-color:var(--gold); }
+  .formule-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .formule-card { border:1px solid var(--border); border-radius:2px; padding:16px; cursor:pointer; transition:all 0.2s; background:var(--bg3); display:block; }
+  .formule-card:hover { border-color:var(--gold-dark); }
+  .formule-card.selected { border-color:var(--gold); background:rgba(201,168,76,0.06); }
+  .formule-cat { font-size:9px; letter-spacing:2px; text-transform:uppercase; color:var(--text-muted); margin-bottom:4px; }
+  .formule-name { font-family:'Cormorant Garamond',serif; font-size:16px; color:var(--gold-light); margin-bottom:6px; }
+  .formule-price { font-size:20px; font-weight:600; color:var(--gold); }
+  .formule-details { font-size:10px; color:var(--text-muted); margin-top:6px; line-height:1.7; }
+  .cat-label { font-size:9px; letter-spacing:3px; text-transform:uppercase; color:var(--text-muted); margin:16px 0 8px; }
+  .acompte-info { background:rgba(201,168,76,0.06); border:1px solid var(--border); border-radius:2px; padding:14px 16px; font-size:12px; color:var(--text-muted); margin-top:12px; }
+  .acompte-info strong { color:var(--gold); }
+  .ornement { text-align:center; color:var(--gold-dark); font-size:18px; letter-spacing:8px; margin:8px 0; }
+  .btn-create { width:100%; padding:18px; background:var(--gold); color:var(--bg); border:none; font-family:'Montserrat',sans-serif; font-size:11px; letter-spacing:4px; text-transform:uppercase; font-weight:600; cursor:pointer; border-radius:2px; transition:background 0.2s; margin-top:10px; }
+  .btn-create:hover { background:var(--gold-light); }
+  .info-box { background:rgba(201,168,76,0.04); border:1px solid var(--border); border-radius:2px; padding:14px 16px; font-size:11px; color:var(--text-muted); margin-top:14px; line-height:1.8; }
+  .info-box strong { color:var(--gold); }
+  @media (max-width:600px) { .grid-2, .formule-grid { grid-template-columns:1fr; } .brand { font-size:36px; letter-spacing:5px; } }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="brand">Westprod</div>
+    <div class="brand-sub">Photo &amp; Vidéo · Mariage Professionnel</div>
+    <div class="ornement">✦ ─────── ✦</div>
+    <div class="page-title">Générateur de Contrat</div>
+  </header>
+
+  <div class="section">
+    <div class="section-title">Client(e) 1</div>
+    <div class="grid-2">
+      <div class="field"><label>Prénom</label><input type="text" id="c1prenom" placeholder="Yasmine"></div>
+      <div class="field"><label>Nom</label><input type="text" id="c1nom" placeholder="HAFIDI"></div>
+      <div class="field"><label>Téléphone</label><input type="tel" id="c1tel" placeholder="+33 6 00 00 00 00"></div>
+      <div class="field"><label>Email</label><input type="email" id="c1email" placeholder="yasmine@email.com"></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Client(e) 2 <span style="font-size:9px;color:var(--text-muted)">(optionnel)</span></div>
+    <div class="grid-2">
+      <div class="field"><label>Prénom</label><input type="text" id="c2prenom" placeholder="Stéphane"></div>
+      <div class="field"><label>Nom</label><input type="text" id="c2nom" placeholder="GUY"></div>
+      <div class="field"><label>Téléphone</label><input type="tel" id="c2tel" placeholder="+33 6 00 00 00 00"></div>
+      <div class="field"><label>Email</label><input type="email" id="c2email" placeholder="stephane@email.com"></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Détails de l'événement</div>
+    <div class="grid-2">
+      <div class="field"><label>Date</label><input type="date" id="evt-date"></div>
+      <div class="field"><label>Heure de début</label><input type="time" id="evt-heure"></div>
+      <div class="field full"><label>Lieu (adresse complète)</label><input type="text" id="evt-lieu" placeholder="12 Place Léon Blum, 75011 Paris"></div>
+      <div class="field"><label>Nombre de participants</label><input type="number" id="evt-participants" placeholder="25" min="1"></div>
+      <div class="field"><label>Date de signature</label><input type="date" id="evt-signature"></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Formule choisie</div>
+
+    <div class="cat-label">Photo Mariage</div>
+    <div class="formule-grid">
+      <div class="formule-card" onclick="selectFormule(this,'photo_essentiel',290)">
+        <div class="formule-cat">Photo Mariage</div><div class="formule-name">L'Essentiel</div>
+        <div class="formule-price">290 €</div><div class="formule-details">2h · +200 photos · Livraison 3–4 sem.</div>
+      </div>
+      <div class="formule-card" onclick="selectFormule(this,'photo_elegance',540)">
+        <div class="formule-cat">Photo Mariage</div><div class="formule-name">Élégance</div>
+        <div class="formule-price">540 €</div><div class="formule-details">5h · +200 photos · Livraison 3–4 sem.</div>
+      </div>
+      <div class="formule-card" onclick="selectFormule(this,'photo_gold',790)">
+        <div class="formule-cat">Photo Mariage</div><div class="formule-name">Gold</div>
+        <div class="formule-price">790 €</div><div class="formule-details">8h · +300 photos · Livraison 3–4 sem.</div>
+      </div>
+    </div>
+
+    <div class="cat-label">Photo Prestige</div>
+    <div class="formule-grid">
+      <div class="formule-card" onclick="selectFormule(this,'prestige_prestige',1190)">
+        <div class="formule-cat">Photo Prestige</div><div class="formule-name">Offre Prestige</div>
+        <div class="formule-price">1 190 €</div><div class="formule-details">Journée complète · 400 photos · Photobook</div>
+      </div>
+      <div class="formule-card" onclick="selectFormule(this,'prestige_perso',null)">
+        <div class="formule-cat">Photo Prestige</div><div class="formule-name">Offre Personnalisée</div>
+        <div class="formule-price">Sur devis</div><div class="formule-details">Présence &amp; photos personnalisées</div>
+      </div>
+    </div>
+
+    <div class="cat-label">Vidéo Mariage</div>
+    <div class="formule-grid">
+      <div class="formule-card" onclick="selectFormule(this,'video_essentielle',540)">
+        <div class="formule-cat">Vidéo Mariage</div><div class="formule-name">Formule Essentielle</div>
+        <div class="formule-price">540 €</div><div class="formule-details">3h · Film cinématographique</div>
+      </div>
+      <div class="formule-card" onclick="selectFormule(this,'video_gold',990)">
+        <div class="formule-cat">Vidéo Mariage</div><div class="formule-name">Formule Gold</div>
+        <div class="formule-price">990 €</div><div class="formule-details">8h · Film cinématographique</div>
+      </div>
+      <div class="formule-card" onclick="selectFormule(this,'video_somptueuse',1390)">
+        <div class="formule-cat">Vidéo Mariage</div><div class="formule-name">Formule Somptueuse</div>
+        <div class="formule-price">1 390 €</div><div class="formule-details">Heures illimitées · Film cinématographique</div>
+      </div>
+    </div>
+
+    <div class="cat-label">Photo &amp; Vidéo</div>
+    <div class="formule-grid">
+      <div class="formule-card" onclick="selectFormule(this,'pv_essentiel',730)">
+        <div class="formule-cat">Photo &amp; Vidéo</div><div class="formule-name">L'Essentiel</div>
+        <div class="formule-price">730 €</div><div class="formule-details">3h · +100 photos · Film</div>
+      </div>
+      <div class="formule-card" onclick="selectFormule(this,'pv_gold',1190)">
+        <div class="formule-cat">Photo &amp; Vidéo</div><div class="formule-name">Gold</div>
+        <div class="formule-price">1 190 €</div><div class="formule-details">8h · +200 photos · Film</div>
+      </div>
+      <div class="formule-card" onclick="selectFormule(this,'pv_prestige',1900)">
+        <div class="formule-cat">Photo &amp; Vidéo</div><div class="formule-name">Prestige</div>
+        <div class="formule-price">1 900 €</div><div class="formule-details">Heures illimitées · +400 photos · Film · Photobook</div>
+      </div>
+    </div>
+
+    <div class="acompte-info" id="acompte-display" style="display:none">
+      Acompte à verser à la réservation (30%) : <strong id="acompte-val">—</strong><br>
+      Solde à régler le jour de la prestation : <strong id="solde-val">—</strong>
+    </div>
+  </div>
+
+  <div class="ornement">✦ ─────── ✦</div><br>
+  <button class="btn-create" onclick="genererContrat()">✦ &nbsp; Créer le contrat PDF &nbsp; ✦</button>
+  <div class="info-box">
+    Sur PC : <strong>Ctrl+P</strong> → <strong>Enregistrer en PDF</strong><br>
+    Sur Mac : <strong>Cmd+P</strong> → <strong>Enregistrer en PDF</strong>
+  </div>
+
+</div>
+<script>
+const LOGO_SRC = "data:image/jpeg;base64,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";
+
+const FORMULES = {
+  photo_essentiel:   { cat:"Photo Mariage",  nom:"L'Essentiel",         prix:290,  details:["2 heures de présence","Plus de 200 photos bien traitées avec moodboard de votre choix","Livraison en ligne sécurisée","Livraison entre 3 à 4 semaines"] },
+  photo_elegance:    { cat:"Photo Mariage",  nom:"Élégance",             prix:540,  details:["5 heures de présence","Plus de 200 photos bien traitées avec moodboard de votre choix","Livraison en ligne sécurisée","Livraison entre 3 à 4 semaines"] },
+  photo_gold:        { cat:"Photo Mariage",  nom:"Gold",                 prix:790,  details:["8 heures de présence","Plus de 300 photos bien traitées avec moodboard de votre choix","Livraison en ligne sécurisée","Livraison entre 3 à 4 semaines"] },
+  prestige_prestige: { cat:"Photo Prestige", nom:"Offre Prestige",       prix:1190, details:["Présence toute la journée","400 photos bien traitées avec moodboard de votre choix","Images livrées en ligne sécurisée","Photobook offert","Livraison entre 3 à 4 semaines"] },
+  prestige_perso:    { cat:"Photo Prestige", nom:"Offre Personnalisée",  prix:null, details:["Présence personnalisée","Nombre de photos personnalisé avec moodboard de votre choix","Livraison en ligne sécurisée","Book offert","Livraison personnalisée"] },
+  video_essentielle: { cat:"Vidéo Mariage",  nom:"Formule Essentielle",  prix:540,  details:["3 heures de reportage","Film cinématographique incluant les moments forts de votre journée","Livraison sécurisée en ligne","Livraison sous 4 semaines"] },
+  video_gold:        { cat:"Vidéo Mariage",  nom:"Formule Gold",         prix:990,  details:["8 heures de reportage","Film cinématographique incluant les moments forts de votre journée","Livraison sécurisée en ligne","Livraison en dessous de 4 semaines"] },
+  video_somptueuse:  { cat:"Vidéo Mariage",  nom:"Formule Somptueuse",   prix:1390, details:["Heures sans limite","Film cinématographique incluant les moments forts de votre journée","Livraison sécurisée en ligne","Livraison en dessous de 4 semaines"] },
+  pv_essentiel:      { cat:"Photo & Vidéo",  nom:"L'Essentiel",         prix:730,  details:["3 heures de reportage","Plus de 100 photos bien traitées","Film cinématographique incluant les moments forts","Livraison 4 semaines en ligne"] },
+  pv_gold:           { cat:"Photo & Vidéo",  nom:"Gold",                 prix:1190, details:["8 heures de reportage","Plus de 200 photos bien traitées","Film cinématographique incluant les moments forts","Livraison 4 semaines en ligne"] },
+  pv_prestige:       { cat:"Photo & Vidéo",  nom:"Prestige",             prix:1900, details:["Heures illimitées de reportage","Plus de 400 photos bien traitées","Film cinématographique incluant les moments forts","Livraison 4 semaines en ligne","Photobook offert"] },
+};
+
+let selectedKey = null;
+
+function selectFormule(card, key, prix) {
+  document.querySelectorAll('.formule-card').forEach(c => c.classList.remove('selected'));
+  card.classList.add('selected');
+  selectedKey = key;
+  const display = document.getElementById('acompte-display');
+  if (prix) {
+    const a = Math.round(prix * 0.3);
+    document.getElementById('acompte-val').textContent = a + ' €';
+    document.getElementById('solde-val').textContent = (prix - a) + ' €';
+    display.style.display = 'block';
+  } else { display.style.display = 'none'; }
+}
+
+function fmtDate(s) { if(!s) return '__/__/____'; const [y,m,d]=s.split('-'); return d+'/'+m+'/'+y; }
+function fmtHeure(s) { if(!s) return '__h__'; return s.replace(':','h'); }
+
+function genererContrat() {
+  const c1p = document.getElementById('c1prenom').value.trim();
+  const c1n = document.getElementById('c1nom').value.trim();
+  const c1t = document.getElementById('c1tel').value.trim();
+  const c1e = document.getElementById('c1email').value.trim();
+  const c2p = document.getElementById('c2prenom').value.trim();
+  const c2n = document.getElementById('c2nom').value.trim();
+  const c2t = document.getElementById('c2tel').value.trim();
+  const c2e = document.getElementById('c2email').value.trim();
+  const evtDate  = document.getElementById('evt-date').value;
+  const evtHeure = document.getElementById('evt-heure').value;
+  const evtLieu  = document.getElementById('evt-lieu').value.trim();
+  const evtPart  = document.getElementById('evt-participants').value.trim();
+  const sigDate  = document.getElementById('evt-signature').value;
+
+  if (!c1p || !c1n) { alert('Prénom et nom du client 1 requis.'); return; }
+  if (!evtDate || !evtLieu) { alert('Date et lieu requis.'); return; }
+  if (!selectedKey) { alert('Veuillez choisir une formule.'); return; }
+
+  const f = FORMULES[selectedKey];
+  const hasC2 = c2p && c2n;
+  const client1 = c1p.toUpperCase()+' '+c1n.toUpperCase();
+  const client2 = hasC2 ? ' & '+c2p.toUpperCase()+' '+c2n.toUpperCase() : '';
+  const acompte = f.prix ? Math.round(f.prix*0.3) : null;
+  const solde   = f.prix ? f.prix-acompte : null;
+  const isVideo = selectedKey.startsWith('video_')||selectedKey.startsWith('pv_');
+  const detailsLi = f.details.map(d=>'<li>'+d+'</li>').join('');
+
+  const html = `<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8">
+<title>Contrat Westprod – ${client1}${client2}</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Montserrat',sans-serif;font-size:9pt;font-weight:300;color:#1a1008;background:#fff}
+.page{width:210mm;min-height:297mm;padding:0;position:relative;page-break-after:always}
+.hd{background:#0D0B09;padding:9mm 18mm 7mm;text-align:center}
+.hd h1{font-family:'Cormorant Garamond',serif;font-size:26pt;letter-spacing:7px;color:#C9A84C;font-weight:400;margin-bottom:2mm}
+.hd .hs{font-size:7pt;letter-spacing:3px;color:#6b5a38;margin-bottom:1.5mm}
+.hd .hi{font-size:6.5pt;color:#6b5a38}
+.gl{background:#C9A84C;height:0.6mm}
+.body{padding:7mm 18mm 18mm}
+.doc-title{text-align:center;margin:5mm 0 4mm}
+.doc-title h2{font-family:'Cormorant Garamond',serif;font-size:15pt;color:#C9A84C;letter-spacing:2px;font-weight:400}
+.doc-title .ds{font-size:7.5pt;color:#8A7A60;letter-spacing:1px;margin-top:1mm}
+hr{border:none;border-top:0.3px solid #C9A84C;margin:4mm 0}
+.sec{margin-bottom:4.5mm}
+.st{background:#17130e;color:#C9A84C;font-size:6.5pt;font-weight:500;letter-spacing:2px;text-transform:uppercase;padding:1.8mm 4mm;margin-bottom:2.5mm}
+p{margin-bottom:1.8mm;font-size:8.5pt;line-height:1.55}
+b{font-weight:500}
+.muted{color:#8A7A60}
+ul{margin:1.5mm 0 1.5mm 7mm}
+li{margin-bottom:1.2mm;font-size:8.5pt}
+.tbox{background:#faf6ee;border:0.4px solid #C9A84C;padding:3.5mm;margin-bottom:2.5mm}
+.tr{display:flex;justify-content:space-between;padding:0.8mm 0;font-size:8.5pt}
+.tr.tot{font-weight:500;border-top:0.4px solid #C9A84C;margin-top:1.5mm;padding-top:1.5mm}
+.sig-grid{display:grid;grid-template-columns:1fr 1fr;gap:8mm;margin-top:5mm}
+.sbox{border:0.4px solid #C9A84C;padding:3.5mm;min-height:60mm}
+.sl{font-size:6.5pt;font-weight:500;color:#C9A84C;letter-spacing:1px;text-transform:uppercase;margin-bottom:1mm}
+.sn{font-size:8pt;margin-bottom:1.5mm}
+.sm{font-size:6.5pt;color:#8A7A60;margin-bottom:3mm}
+.sig-img{height:36mm;display:block;margin:2mm auto 0;max-width:100%}
+.sline{border-bottom:0.3px solid #C9A84C;width:75%;margin-top:2mm}
+.ft{position:absolute;bottom:6mm;left:18mm;right:18mm;text-align:center;font-size:6pt;color:#8A7A60;border-top:0.3px solid #C9A84C;padding-top:1.5mm}
+.note{font-size:7pt;color:#8A7A60;margin-top:1mm}
+@media print{body{margin:0}.page{box-shadow:none;page-break-after:always}@page{size:A4;margin:0}}
+</style></head><body>
+<div class="page">
+<div class="hd"><h1>WESTPROD</h1><div class="hs">PHOTO &amp; VIDÉO  ·  MARIAGE PROFESSIONNEL</div>
+<div class="hi">+33 6 67 73 11 39 (WhatsApp)  ·  Aimadboubou72@gmail.com  ·  22 rue Voltaire, 75011 Paris  ·  SIRET : 850 973 256 00025</div></div>
+<div class="gl"></div>
+<div class="body">
+<div class="doc-title"><h2>CONTRAT DE PRESTATION</h2><div class="ds">${f.cat.toUpperCase()}  ·  ${f.nom.toUpperCase()}</div></div>
+<hr>
+<div class="sec"><div class="st">1. Parties contractantes</div>
+<p><b>Entre :</b></p>
+<p>Westprod, représenté par <b>Aimad West</b>, professionnel de la photo et vidéo de mariage,<br>
+domicilié au 22 rue Voltaire, 75011 Paris — SIRET : 850 973 256 00025<br>
+Tél : +33 6 67 73 11 39 (WhatsApp uniquement)  ·  Email : Aimadboubou72@gmail.com<br>
+<span class="muted"><i>ci-après dénommé « le Prestataire »</i></span></p>
+<p style="margin-top:3mm"><b>Et :</b></p>
+<p><b>${client1}${client2}</b><br>
+${c1t?'Tél : '+c1t:''}${c1e?'  ·  Email : '+c1e:''}${hasC2&&(c2t||c2e)?'<br>Tél : '+(c2t||'—')+'  ·  Email : '+(c2e||'—'):''}
+<br><span class="muted"><i>ci-après dénommé(s) « les Clients »</i></span></p></div>
+<div class="sec"><div class="st">2. Détails de la prestation</div>
+<p><b class="muted">Date :</b> ${fmtDate(evtDate)}</p>
+<p><b class="muted">Heure de début :</b> ${fmtHeure(evtHeure)}</p>
+<p><b class="muted">Lieu :</b> ${evtLieu||'—'}</p>
+<p><b class="muted">Nombre de participants :</b> ${evtPart||'—'}</p></div>
+<div class="sec"><div class="st">3. Formule choisie — ${f.cat}</div>
+<p><b>${f.nom}</b></p><ul>${detailsLi}</ul>
+<p class="note">* Les offres n'incluent pas les frais de transport (0,30 €/km)</p>
+<p class="note">* Pour une livraison plus rapide : +200 €</p></div>
+<div class="sec"><div class="st">4. Tarif et modalités de paiement</div>
+${f.prix?`<div class="tbox"><div class="tr"><span>Tarif total</span><b>${f.prix} EUR</b></div><div class="tr"><span>Acompte à la réservation (30%)</span><b>${acompte} EUR</b></div><div class="tr tot"><span>Solde à régler le jour de la prestation</span><b>${solde} EUR</b></div></div>`:`<p>Tarif sur devis selon les besoins personnalisés des clients.</p>`}
+<p><b class="muted">Modes de paiement :</b> Virement bancaire / Wero (Paylib) / Espèces</p></div>
+</div>
+<div class="ft">Westprod  ·  Aimad West  ·  22 rue Voltaire, 75011 Paris  ·  SIRET 850 973 256 00025  ·  Page 1 / 2</div>
+</div>
+<div class="page">
+<div class="hd"><h1>WESTPROD</h1><div class="hs">PHOTO &amp; VIDÉO  ·  MARIAGE PROFESSIONNEL</div></div>
+<div class="gl"></div>
+<div class="body">
+<div class="sec"><div class="st">5. Livraison</div>
+<p>${isVideo?'Format vidéo : Film cinématographique haute définition (MP4)<br>':''}Format photos : JPEG haute résolution</p>
+<p>Mode de livraison : Lien de téléchargement sécurisé en ligne</p>
+<p>Délai : 3 à 4 semaines après la prestation — livraison rapide disponible : +200 €</p></div>
+<div class="sec"><div class="st">6. Droit à l'image et autorisation de diffusion</div>
+<p>Les Clients autorisent le Prestataire à utiliser certaines images de la séance pour la promotion de son activité sur son portfolio et ses réseaux sociaux, sans montrer les visages (photos de dos, détails, ambiance, etc.).</p></div>
+<div class="sec"><div class="st">7. Annulation et report</div>
+<p>— Annulation par les Clients : l'acompte n'est pas remboursable.</p>
+<p>— Annulation par le Prestataire : remboursement intégral de l'acompte.</p>
+<p>— Report pour raisons météorologiques ou force majeure : une nouvelle date sera convenue entre les parties.</p></div>
+<div class="sec"><div class="st">8. Force majeure et responsabilités</div>
+<p>Le Prestataire ne peut être tenu responsable en cas de :</p>
+<ul><li>Conditions météorologiques empêchant la réalisation de la séance.</li>
+<li>Incidents techniques imprévisibles (panne de matériel, problème de stockage).</li>
+<li>Tout événement indépendant de sa volonté rendant impossible la prestation.</li></ul>
+<p style="margin-top:2mm">En cas de problème technique majeur, un remboursement partiel ou total sera envisagé selon les circonstances.</p></div>
+<div class="sec"><div class="st">9. Propriété intellectuelle et droit d'usage</div>
+<p>— Les photos et vidéos réalisées restent la propriété intellectuelle du Prestataire.</p>
+<p>— Les Clients bénéficient d'un droit d'usage personnel et privé des images.</p>
+<p>— Toute modification, revente ou utilisation commerciale sans accord du Prestataire est interdite.</p></div>
+<div class="sec"><div class="st">10. Acceptation et signatures</div>
+<p>Fait à Paris, le ${fmtDate(sigDate)}</p>
+<div class="sig-grid">
+<div class="sbox">
+  <div class="sl">Les Clients</div>
+  <div class="sn">${client1}${client2}</div>
+  <div class="sm">Signature précédée de « Lu et approuvé »</div>
+  <div class="sline"></div>
+</div>
+<div class="sbox">
+  <div class="sl">Le Prestataire</div>
+  <div class="sn">Aimad West – Westprod</div>
+  <div class="sm">Signature précédée de « Lu et approuvé »</div>
+  <img class="sig-img" src="${LOGO_SRC}" alt="Signature Aimad West">
+</div>
+</div></div>
+</div>
+<div class="ft">Westprod  ·  Aimad West  ·  22 rue Voltaire, 75011 Paris  ·  SIRET 850 973 256 00025  ·  Page 2 / 2</div>
+</div>
+<scr` + `ipt>window.onload=function(){window.print();}</scr` + `ipt>
+</body></html>`;
+
+  // 1. Télécharger le fichier HTML
+  const blob = new Blob([html], {type:'text/html;charset=utf-8'});
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href     = url;
+  a.download = 'Westprod_Contrat_' + c1n.toUpperCase() + '_' + (evtDate||'date') + '.html';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+
+  // 2. Ouvrir dans un nouvel onglet pour l'impression
+  setTimeout(() => {
+    window.open(url, '_blank');
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+  }, 300);
+}
+</script>
+</body>
+</html>
