@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Westprod</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dark: #9A7A30;
+    --bg: #0D0B09;
+    --bg3: #1F1B16;
+    --text: #F0E8D8;
+    --text-muted: #8A7A60;
+    --border: rgba(201,168,76,0.25);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    padding: 40px 20px 80px;
+    background-image:
+      radial-gradient(ellipse at 20% 20%, rgba(201,168,76,0.04) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 80%, rgba(201,168,76,0.03) 0%, transparent 60%);
+  }
+  .container { max-width: 720px; margin: 0 auto; }
+  header { text-align:center; margin-bottom:50px; padding-bottom:40px; border-bottom:1px solid var(--border); }
+  .brand { font-family:'Cormorant Garamond',serif; font-size:52px; font-weight:300; letter-spacing:8px; color:var(--gold); text-transform:uppercase; line-height:1; margin-bottom:6px; }
+  .brand-sub { font-size:11px; letter-spacing:4px; color:var(--text-muted); text-transform:uppercase; font-weight:400; }
+  .page-title { font-family:'Cormorant Garamond',serif; font-size:22px; font-style:italic; color:var(--text-muted); margin-top:30px; font-weight:300; }
+  .section { margin-bottom:40px; }
+  .section-title { font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--gold); font-weight:500; margin-bottom:20px; padding-bottom:10px; border-bottom:1px solid var(--border); }
+  .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .field { display:flex; flex-direction:column; gap:8px; }
+  .field.full { grid-column:1/-1; }
+  label { font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--text-muted); font-weight:500; }
+  input, select { background:var(--bg3); border:1px solid var(--border); color:var(--text); padding:13px 16px; font-family:'Montserrat',sans-serif; font-size:13px; font-weight:300; border-radius:2px; outline:none; transition:border-color 0.2s; width:100%; }
+  input:focus, select:focus { border-color:var(--gold); }
+  select option { background:#1F1B16; }
+  .formule-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .formule-card { border:1px solid var(--border); border-radius:2px; padding:16px; cursor:pointer; transition:all 0.2s; background:var(--bg3); display:block; }
+  .formule-card:hover { border-color:var(--gold-dark); }
+  .formule-card.selected { border-color:var(--gold); background:rgba(201,168,76,0.06); }
+  .formule-cat { font-size:9px; letter-spacing:2px; text-transform:uppercase; color:var(--text-muted); margin-bottom:4px; }
+  .formule-name { font-family:'Cormorant Garamond',serif; font-size:16px; color:var(--gold-light); margin-bottom:6px; }
+  .formule-price { font-size:20px; font-weight:600; color:var(--gold); }
+  .formule-details { font-size:10px; color:var(--text-muted); margin-top:6px; line-height:1.7; }
+  .cat-label { font-size:9px; letter-spacing:3px; text-transform:uppercase; color:var(--text-muted); margin:16px 0 8px; }
+  .acompte-info { background:rgba(201,168,76,0.06); border:1px solid var(--border); border-radius:2px; padding:14px 16px; font-size:12px; color:var(--text-muted); margin-top:12px; }
+  .acompte-info strong { color:var(--gold); }
+  .ornement { text-align:center; color:var(--gold-dark); font-size:18px; letter-spacing:8px; margin:8px 0; }
+  .btn-create { width:100%; padding:18px; background:var(--gold); color:var(--bg); border:none; font-family:'Montserrat',sans-serif; font-size:11px; letter-spacing:4px; text-transform:uppercase; font-weight:600; cursor:pointer; border-radius:2px; transition:background 0.2s; margin-top:10px; }
+  .btn-create:hover { background:var(--gold-light); }
+  .info-box { background:rgba(201,168,76,0.04); border:1px solid var(--border); border-radius:2px; padding:14px 16px; font-size:11px; color:var(--text-muted); margin-top:14px; line-height:1.8; }
+  .info-box strong { color:var(--gold); }
+  @media (max-width:600px) { .grid-2, .formule-grid { grid-template-columns:1fr; } .brand { font-size:36px; letter-spacing:5px; } }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="brand">Westprod</div>
+    <div class="brand-sub">Photo &amp; Vidéo · Mariage Professionnel</div>
+    <div class="ornement">✦ ─────── ✦</div>
+    <div class="page-title">Générateur de Contrat</div>
+  </header>
+
+  <div class="section">
+    <div class="section-title">Client(e) 1</div>
+    <div class="grid-2">
+      <div class="field"><label>Prénom</label><input type="text" id="c1prenom" placeholder="Yasmine"></div>
+      <div class="field"><label>Nom</label><input type="text" id="c1nom" placeholder="HAFIDI"></div>
+      <div class="field"><label>Téléphone</label><input type="tel" id="c1tel" placeholder="+33 6 00 00 00 00"></div>
+      <div class="field"><label>Email</label><input type="email" id="c1email" placeholder="yasmine@email.com"></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Client(e) 2 <span style="font-size:9px;color:var(--text-muted)">(optionnel)</span></div>
+    <div class="grid-2">
+      <div class="field"><label>Prénom</label><input type="text" id="c2prenom" placeholder="Stéphane"></div>
+      <div class="field"><label>Nom</label><input type="text" id="c2nom" placeholder="GUY"></div>
+      <div class="field"><label>Téléphone</label><input type="tel" id="c2tel" placeholder="+33 6 00 00 00 00"></div>
+      <div class="field"><label>Email</label><input type="email" id="c2email" placeholder="stephane@email.com"></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Détails de l'événement</div>
+    <div class="grid-2">
+      <div class="field"><label>Date</label><input type="date" id="evt-date"></div>
+      <div class="field"><label>Heure de début</label><input type="time" id="evt-heure"></div>
+      <div class="field full"><label>Lieu (adresse complète)</label><input type="text" id="evt-lieu" placeholder="12 Place Léon Blum, 75011 Paris"></div>
+      <div class="field"><label>Nombre de participants</label><input type="number" id="evt-participants" placeholder="25" min="1"></div>
+      <div class="field"><label>Date de signature</label><input type="date" id="evt-signature"></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Formule choisie</div>
+
+    <div class="cat-label">Photo Mariage</div>
+    <div class="formule-grid">
+      <div class="formule-card" onclick="selectFormule(this,'photo_essentiel',290)">
+        <div class="formule-cat">Photo Mariage</div><div class="formule-name">L'Essentiel</div>
+        <div class="formule-price">290 €</div><div class="formule-details">2h · +200 photos · Livraison 3–4 sem.</div>
+      </div>
+      <div class="formule-card" onclick="selectFormule(this,'photo_elegance',540)">
+        <div class="formule-cat">Photo Mariage</div><div class="formule-name">Élégance</div>
+        <div class="formule-price">540 €</div><div class="formule-details">5h · +200 photos · Livraison 3–4 sem.</div>
+      </div>
+      <div class="formule-card" onclick="selectFormule(this,'photo_gold',790)">
+        <div class="formule-cat">Photo Mariage</div><div class="formule-name">Gold</div>
+        <div class="formule-price">790 €</div><div class="formule-details">8h · +300 photos · Livraison 3–4 sem.</div>
+      </div>
+    </div>
+
+    <div class="cat-label">Photo Prestige</div>
+    <div class="formule-grid">
+      <div class="formule-card" onclick="selectFormule(this,'prestige_prestige',1190)">
+        <div class="formule-cat">Photo Prestige</div><div class="formule-name">Offre Prestige</div>
+        <div class="formule-price">1 190 €</div><div class="formule-details">Journée complète · 400 photos · Photobook</div>
+      </div>
+      <div class="formule-card" onclick="selectFormule(this,'prestige_perso',null)">
+        <div class="formule-cat">Photo Prestige</div><div class="formule-name">Offre Personnalisée</div>
+        <div class="formule-price">Sur devis</div><div class="formule-details">Présence & photos personnalisées</div>
+      </div>
+    </div>
+
+    <div class="cat-label">Vidéo Mariage</div>
+    <div class="formule-grid">
+      <div class="formule-card" onclick="selectFormule(this,'video_essentielle',540)">
+        <div class="formule-cat">Vidéo Mariage</div><div class="formule-name">Formule Essentielle</div>
+        <div class="formule-price">540 €</div><div class="formule-details">3h · Film cinématographique</div>
+      </div>
+      <div class="formule-card" onclick="selectFormule(this,'video_gold',990)">
+        <div class="formule-cat">Vidéo Mariage</div><div class="formule-name">Formule Gold</div>
+        <div class="formule-price">990 €</div><div class="formule-details">8h · Film cinématographique</div>
+      </div>
+      <div class="formule-card" onclick="selectFormule(this,'video_somptueuse',1390)">
+        <div class="formule-cat">Vidéo Mariage</div><div class="formule-name">Formule Somptueuse</div>
+        <div class="formule-price">1 390 €</div><div class="formule-details">Heures illimitées · Film cinématographique</div>
+      </div>
+    </div>
+
+    <div class="cat-label">Photo &amp; Vidéo</div>
+    <div class="formule-grid">
+      <div class="formule-card" onclick="selectFormule(this,'pv_essentiel',730)">
+        <div class="formule-cat">Photo &amp; Vidéo</div><div class="formule-name">L'Essentiel</div>
+        <div class="formule-price">730 €</div><div class="formule-details">3h · +100 photos · Film</div>
+      </div>
+      <div class="formule-card" onclick="selectFormule(this,'pv_gold',1190)">
+        <div class="formule-cat">Photo &amp; Vidéo</div><div class="formule-name">Gold</div>
+        <div class="formule-price">1 190 €</div><div class="formule-details">8h · +200 photos · Film</div>
+      </div>
+      <div class="formule-card" onclick="selectFormule(this,'pv_prestige',1900)">
+        <div class="formule-cat">Photo &amp; Vidéo</div><div class="formule-name">Prestige</div>
+        <div class="formule-price">1 900 €</div><div class="formule-details">Heures illimitées · +400 photos · Film · Photobook</div>
+      </div>
+    </div>
+
+    <div class="acompte-info" id="acompte-display" style="display:none">
+      Acompte à verser à la réservation (30%) : <strong id="acompte-val">—</strong><br>
+      Solde à régler le jour de la prestation : <strong id="solde-val">—</strong>
+    </div>
+  </div>
+
+  <div class="ornement">✦ ─────── ✦</div><br>
+  <button class="btn-create" onclick="genererContrat()">✦ &nbsp; Créer le contrat PDF &nbsp; ✦</button>
+  <div class="info-box">
+    Le contrat s'ouvrira dans un nouvel onglet.<br>
+    Sur PC : <strong>Ctrl+P</strong> → <strong>Enregistrer en PDF</strong> (2 secondes)<br>
+    Sur Mac : <strong>Cmd+P</strong> → <strong>Enregistrer en PDF</strong>
+  </div>
+
+</div>
+<script>
+const FORMULES = {
+  photo_essentiel:   { cat:"Photo Mariage",  nom:"L'Essentiel",         prix:290,  details:["2 heures de présence","Plus de 200 photos bien traitées avec moodboard de votre choix","Livraison en ligne sécurisée","Livraison entre 3 à 4 semaines"] },
+  photo_elegance:    { cat:"Photo Mariage",  nom:"Élégance",            prix:540,  details:["5 heures de présence","Plus de 200 photos bien traitées avec moodboard de votre choix","Livraison en ligne sécurisée","Livraison entre 3 à 4 semaines"] },
+  photo_gold:        { cat:"Photo Mariage",  nom:"Gold",                prix:790,  details:["8 heures de présence","Plus de 300 photos bien traitées avec moodboard de votre choix","Livraison en ligne sécurisée","Livraison entre 3 à 4 semaines"] },
+  prestige_prestige: { cat:"Photo Prestige", nom:"Offre Prestige",      prix:1190, details:["Présence toute la journée","400 photos bien traitées avec moodboard de votre choix","Images livrées en ligne sécurisée","Photobook offert","Livraison entre 3 à 4 semaines"] },
+  prestige_perso:    { cat:"Photo Prestige", nom:"Offre Personnalisée", prix:null, details:["Présence personnalisée","Nombre de photos personnalisé avec moodboard de votre choix","Livraison en ligne sécurisée","Book offert","Livraison personnalisée"] },
+  video_essentielle: { cat:"Vidéo Mariage",  nom:"Formule Essentielle", prix:540,  details:["3 heures de reportage","Film cinématographique incluant les moments forts de votre journée","Livraison sécurisée en ligne","Livraison sous 4 semaines"] },
+  video_gold:        { cat:"Vidéo Mariage",  nom:"Formule Gold",        prix:990,  details:["8 heures de reportage","Film cinématographique incluant les moments forts de votre journée","Livraison sécurisée en ligne","Livraison en dessous de 4 semaines"] },
+  video_somptueuse:  { cat:"Vidéo Mariage",  nom:"Formule Somptueuse",  prix:1390, details:["Heures sans limite","Film cinématographique incluant les moments forts de votre journée","Livraison sécurisée en ligne","Livraison en dessous de 4 semaines"] },
+  pv_essentiel:      { cat:"Photo & Vidéo",  nom:"L'Essentiel",         prix:730,  details:["3 heures de reportage","Plus de 100 photos bien traitées","Film cinématographique incluant les moments forts","Livraison 4 semaines en ligne"] },
+  pv_gold:           { cat:"Photo & Vidéo",  nom:"Gold",                prix:1190, details:["8 heures de reportage","Plus de 200 photos bien traitées","Film cinématographique incluant les moments forts","Livraison 4 semaines en ligne"] },
+  pv_prestige:       { cat:"Photo & Vidéo",  nom:"Prestige",            prix:1900, details:["Heures illimitées de reportage","Plus de 400 photos bien traitées","Film cinématographique incluant les moments forts","Livraison 4 semaines en ligne","Photobook offert"] },
+};
+
+let selectedKey = null;
+
+function selectFormule(card, key, prix) {
+  document.querySelectorAll('.formule-card').forEach(c => c.classList.remove('selected'));
+  card.classList.add('selected');
+  selectedKey = key;
+  const display = document.getElementById('acompte-display');
+  if (prix) {
+    const a = Math.round(prix * 0.3);
+    document.getElementById('acompte-val').textContent = a + ' €';
+    document.getElementById('solde-val').textContent = (prix - a) + ' €';
+    display.style.display = 'block';
+  } else { display.style.display = 'none'; }
+}
+
+function fmtDate(s) { if(!s) return '__/__/____'; const [y,m,d]=s.split('-'); return d+'/'+m+'/'+y; }
+function fmtHeure(s) { if(!s) return '__h__'; return s.replace(':','h'); }
+
+function genererContrat() {
+  const c1p = document.getElementById('c1prenom').value.trim();
+  const c1n = document.getElementById('c1nom').value.trim();
+  const c1t = document.getElementById('c1tel').value.trim();
+  const c1e = document.getElementById('c1email').value.trim();
+  const c2p = document.getElementById('c2prenom').value.trim();
+  const c2n = document.getElementById('c2nom').value.trim();
+  const c2t = document.getElementById('c2tel').value.trim();
+  const c2e = document.getElementById('c2email').value.trim();
+  const evtDate  = document.getElementById('evt-date').value;
+  const evtHeure = document.getElementById('evt-heure').value;
+  const evtLieu  = document.getElementById('evt-lieu').value.trim();
+  const evtPart  = document.getElementById('evt-participants').value.trim();
+  const sigDate  = document.getElementById('evt-signature').value;
+
+  if (!c1p || !c1n) { alert('Prénom et nom du client 1 requis.'); return; }
+  if (!evtDate || !evtLieu) { alert('Date et lieu requis.'); return; }
+  if (!selectedKey) { alert('Veuillez choisir une formule.'); return; }
+
+  const f = FORMULES[selectedKey];
+  const hasC2 = c2p && c2n;
+  const client1 = c1p.toUpperCase()+' '+c1n.toUpperCase();
+  const client2 = hasC2 ? ' & '+c2p.toUpperCase()+' '+c2n.toUpperCase() : '';
+  const acompte = f.prix ? Math.round(f.prix*0.3) : null;
+  const solde   = f.prix ? f.prix-acompte : null;
+  const isVideo = selectedKey.startsWith('video_')||selectedKey.startsWith('pv_');
+  const detailsLi = f.details.map(d=>'<li>'+d+'</li>').join('');
+
+  const html = `<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8">
+<title>Contrat Westprod – ${client1}${client2}</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&family=Dancing+Script:wght@700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Montserrat',sans-serif;font-size:9pt;font-weight:300;color:#1a1008;background:#fff}
+.page{width:210mm;min-height:297mm;padding:0;position:relative;page-break-after:always}
+.hd{background:#0D0B09;padding:9mm 18mm 7mm;text-align:center}
+.hd h1{font-family:'Cormorant Garamond',serif;font-size:26pt;letter-spacing:7px;color:#C9A84C;font-weight:400;margin-bottom:2mm}
+.hd .hs{font-size:7pt;letter-spacing:3px;color:#6b5a38;margin-bottom:1.5mm}
+.hd .hi{font-size:6.5pt;color:#6b5a38}
+.gl{background:#C9A84C;height:0.6mm}
+.body{padding:7mm 18mm 18mm}
+.doc-title{text-align:center;margin:5mm 0 4mm}
+.doc-title h2{font-family:'Cormorant Garamond',serif;font-size:15pt;color:#C9A84C;letter-spacing:2px;font-weight:400}
+.doc-title .ds{font-size:7.5pt;color:#8A7A60;letter-spacing:1px;margin-top:1mm}
+hr{border:none;border-top:0.3px solid #C9A84C;margin:4mm 0}
+.sec{margin-bottom:4.5mm}
+.st{background:#17130e;color:#C9A84C;font-size:6.5pt;font-weight:500;letter-spacing:2px;text-transform:uppercase;padding:1.8mm 4mm;margin-bottom:2.5mm}
+p{margin-bottom:1.8mm;font-size:8.5pt;line-height:1.55}
+b{font-weight:500}
+.muted{color:#8A7A60}
+ul{margin:1.5mm 0 1.5mm 7mm}
+li{margin-bottom:1.2mm;font-size:8.5pt}
+.tbox{background:#faf6ee;border:0.4px solid #C9A84C;padding:3.5mm;margin-bottom:2.5mm}
+.tr{display:flex;justify-content:space-between;padding:0.8mm 0;font-size:8.5pt}
+.tr.tot{font-weight:500;border-top:0.4px solid #C9A84C;margin-top:1.5mm;padding-top:1.5mm}
+.sig-grid{display:grid;grid-template-columns:1fr 1fr;gap:8mm;margin-top:5mm}
+.sbox{border:0.4px solid #C9A84C;padding:3.5mm;min-height:32mm}
+.sl{font-size:6.5pt;font-weight:500;color:#C9A84C;letter-spacing:1px;text-transform:uppercase;margin-bottom:1mm}
+.sn{font-size:8pt;margin-bottom:1.5mm}
+.sm{font-size:6.5pt;color:#8A7A60;margin-bottom:8mm}
+.sline{border-bottom:0.3px solid #C9A84C;width:75%;margin-top:2mm}
+.sig-img{font-family:'Dancing Script',cursive;font-size:28pt;color:#1a1008;line-height:1;margin:2mm 0 1mm;letter-spacing:1px}
+.sig-stamp{display:inline-block;border:1.5px solid #C9A84C;border-radius:50%;padding:2mm 4mm;font-family:'Cormorant Garamond',serif;font-size:7pt;color:#C9A84C;letter-spacing:1.5px;text-align:center;line-height:1.4;margin-top:1mm;text-transform:uppercase}
+.ft{position:absolute;bottom:6mm;left:18mm;right:18mm;text-align:center;font-size:6pt;color:#8A7A60;border-top:0.3px solid #C9A84C;padding-top:1.5mm}
+.note{font-size:7pt;color:#8A7A60;margin-top:1mm}
+@media print{body{margin:0}.page{box-shadow:none;page-break-after:always}@page{size:A4;margin:0}}
+</style></head><body>
+<div class="page">
+<div class="hd"><h1>WESTPROD</h1><div class="hs">PHOTO &amp; VIDÉO  ·  MARIAGE PROFESSIONNEL</div>
+<div class="hi">+33 6 67 73 11 39 (WhatsApp)  ·  Aimadboubou72@gmail.com  ·  22 rue Voltaire, 75011 Paris  ·  SIRET : 850 973 256 00025</div></div>
+<div class="gl"></div>
+<div class="body">
+<div class="doc-title"><h2>CONTRAT DE PRESTATION</h2><div class="ds">${f.cat.toUpperCase()}  ·  ${f.nom.toUpperCase()}</div></div>
+<hr>
+<div class="sec"><div class="st">1. Parties contractantes</div>
+<p><b>Entre :</b></p>
+<p>Westprod, représenté par <b>Aimad West</b>, professionnel de la photo et vidéo de mariage,<br>
+domicilié au 22 rue Voltaire, 75011 Paris — SIRET : 850 973 256 00025<br>
+Tél : +33 6 67 73 11 39 (WhatsApp uniquement)  ·  Email : Aimadboubou72@gmail.com<br>
+<span class="muted"><i>ci-après dénommé « le Prestataire »</i></span></p>
+<p style="margin-top:3mm"><b>Et :</b></p>
+<p><b>${client1}${client2}</b><br>
+${c1t?'Tél : '+c1t:''}${c1e?'  ·  Email : '+c1e:''}${hasC2&&(c2t||c2e)?'<br>Tél : '+(c2t||'—')+'  ·  Email : '+(c2e||'—'):''}
+<br><span class="muted"><i>ci-après dénommé(s) « les Clients »</i></span></p></div>
+<div class="sec"><div class="st">2. Détails de la prestation</div>
+<p><b class="muted">Date :</b> ${fmtDate(evtDate)}</p>
+<p><b class="muted">Heure de début :</b> ${fmtHeure(evtHeure)}</p>
+<p><b class="muted">Lieu :</b> ${evtLieu||'—'}</p>
+<p><b class="muted">Nombre de participants :</b> ${evtPart||'—'}</p></div>
+<div class="sec"><div class="st">3. Formule choisie — ${f.cat}</div>
+<p><b>${f.nom}</b></p><ul>${detailsLi}</ul>
+<p class="note">* Les offres n'incluent pas les frais de transport (0,30 €/km)</p>
+<p class="note">* Pour une livraison plus rapide : +200 €</p></div>
+<div class="sec"><div class="st">4. Tarif et modalités de paiement</div>
+${f.prix?`<div class="tbox"><div class="tr"><span>Tarif total</span><b>${f.prix} EUR</b></div><div class="tr"><span>Acompte à la réservation (30%)</span><b>${acompte} EUR</b></div><div class="tr tot"><span>Solde à régler le jour de la prestation</span><b>${solde} EUR</b></div></div>`:`<p>Tarif sur devis selon les besoins personnalisés des clients.</p>`}
+<p><b class="muted">Modes de paiement :</b> Virement bancaire / Wero (Paylib) / Espèces</p></div>
+</div>
+<div class="ft">Westprod  ·  Aimad West  ·  22 rue Voltaire, 75011 Paris  ·  SIRET 850 973 256 00025  ·  Page 1 / 2</div>
+</div>
+<div class="page">
+<div class="hd"><h1>WESTPROD</h1><div class="hs">PHOTO &amp; VIDÉO  ·  MARIAGE PROFESSIONNEL</div></div>
+<div class="gl"></div>
+<div class="body">
+<div class="sec"><div class="st">5. Livraison</div>
+<p>${isVideo?'Format vidéo : Film cinématographique haute définition (MP4)<br>':''}Format photos : JPEG haute résolution</p>
+<p>Mode de livraison : Lien de téléchargement sécurisé en ligne</p>
+<p>Délai : 3 à 4 semaines après la prestation — livraison rapide disponible : +200 €</p></div>
+<div class="sec"><div class="st">6. Droit à l'image et autorisation de diffusion</div>
+<p>Les Clients autorisent le Prestataire à utiliser certaines images de la séance pour la promotion de son activité sur son portfolio et ses réseaux sociaux, sans montrer les visages (photos de dos, détails, ambiance, etc.).</p></div>
+<div class="sec"><div class="st">7. Annulation et report</div>
+<p>— Annulation par les Clients : l'acompte n'est pas remboursable.</p>
+<p>— Annulation par le Prestataire : remboursement intégral de l'acompte.</p>
+<p>— Report pour raisons météorologiques ou force majeure : une nouvelle date sera convenue entre les parties.</p></div>
+<div class="sec"><div class="st">8. Force majeure et responsabilités</div>
+<p>Le Prestataire ne peut être tenu responsable en cas de :</p>
+<ul><li>Conditions météorologiques empêchant la réalisation de la séance.</li>
+<li>Incidents techniques imprévisibles (panne de matériel, problème de stockage).</li>
+<li>Tout événement indépendant de sa volonté rendant impossible la prestation.</li></ul>
+<p style="margin-top:2mm">En cas de problème technique majeur, un remboursement partiel ou total sera envisagé selon les circonstances.</p></div>
+<div class="sec"><div class="st">9. Propriété intellectuelle et droit d'usage</div>
+<p>— Les photos et vidéos réalisées restent la propriété intellectuelle du Prestataire.</p>
+<p>— Les Clients bénéficient d'un droit d'usage personnel et privé des images.</p>
+<p>— Toute modification, revente ou utilisation commerciale sans accord du Prestataire est interdite.</p></div>
+<div class="sec"><div class="st">10. Acceptation et signatures</div>
+<p>Fait à Paris, le ${fmtDate(sigDate)}</p>
+<div class="sig-grid">
+<div class="sbox"><div class="sl">Les Clients</div><div class="sn">${client1}${client2}</div><div class="sm">Signature précédée de « Lu et approuvé »</div><div class="sline"></div></div>
+<div class="sbox"><div class="sl">Le Prestataire</div><div class="sn">Aimad West – Westprod</div><div class="sm">Lu et approuvé</div><div class="sig-img">Aimad West</div><div class="sline"></div><div style="margin-top:2mm"><span class="sig-stamp">Westprod<br>Certifié</span></div></div>
+</div></div>
+</div>
+<div class="ft">Westprod  ·  Aimad West  ·  22 rue Voltaire, 75011 Paris  ·  SIRET 850 973 256 00025  ·  Page 2 / 2</div>
+</div>
+<script>window.onload=function(){window.print();}<\/script>
+</body></html>`;
+
+  const blob = new Blob([html], {type:'text/html;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  window.open(url, '_blank');
+}
+</script>
+</body>
+</html>
